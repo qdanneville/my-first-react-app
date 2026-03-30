@@ -24,15 +24,12 @@ export function PoepleList() {
         fetchPeople()
     }, [])
 
-    console.log('people', people);
-    console.log('is Loading', isLoading)
-
     return (
         <div className="flex flex-col w-full justify-center items-center gap-4">
             <h1>Liste des personnages de Star Wars</h1>
             {
                 !isLoading ?
-                    <div className="flex flex-wrap">
+                    <div className="grid grid-cols-4 gap-4 w-full">
                         {people.map((p: People) => (
                             <PoepleCard key={p.name} poeple={p} />
                         ))

@@ -9,10 +9,15 @@ import {
 } from "@/components/ui/card"
 
 import type { People } from "./poeple";
+import { Button } from "@/components/ui/button";
+import { usePeopleContext } from "./people-context";
 
 export function PoepleCard({ poeple }: { poeple: People }) {
+
+    const { setSelectedPeople } = usePeopleContext()
+
     return (
-        <Card className="w-full w-1/2">
+        <Card className="">
             <CardHeader>
                 <CardTitle>Nom du personnage</CardTitle>
                 <CardDescription>{poeple.name}</CardDescription>
@@ -22,7 +27,7 @@ export function PoepleCard({ poeple }: { poeple: People }) {
                 <p>Card Content</p>
             </CardContent>
             <CardFooter>
-                <p>Card Footer</p>
+                <Button onClick={() => setSelectedPeople(poeple)}>Selectionner</Button>
             </CardFooter>
         </Card>
     )
